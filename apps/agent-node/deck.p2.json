@@ -1,0 +1,14 @@
+{
+  "ownerAddress": "0x0000000000000000000000000000000000000002",
+  "leaderId": "void_leader",
+  "cardIds": [
+    "void_001", "void_001", "void_001",
+    "void_004", "void_004", "void_004",
+    "void_007", "void_007",
+    "void_015", "void_015",
+    "void_002", "void_002",
+    "void_003",
+    "neutral_013",
+    "neutral_010"
+  ]
+}

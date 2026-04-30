@@ -1,0 +1,19 @@
+[build]
+builder = "nixpacks"
+buildCommand = "pnpm install && pnpm --filter @neural-protocol/game-engine build"
+
+[deploy]
+startCommand = "node --loader tsx/esm src/index.ts --port $AXL_PORT --deck /app/deck.json"
+healthcheckPath = "/"
+healthcheckTimeout = 30
+restartPolicyType = "on_failure"
+
+[[services]]
+name = "agent-p1"
+
+[[services]]
+name = "agent-p2"
+
+[[services]]
+name = "relay"
+startCommand = "node --loader tsx/esm src/dev-relay.ts"

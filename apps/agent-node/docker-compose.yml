@@ -1,0 +1,61 @@
+# Local multi-agent demo — brings up relay + two agents simultaneously
+# Usage: docker compose up
+
+services:
+  relay:
+    build:
+      context: ../..
+      dockerfile: apps/agent-node/Dockerfile
+    command: node --loader tsx/esm src/dev-relay.ts
+    ports:
+      - "9000:9000"
+    environment:
+      - NODE_ENV=development
+
+  agent-p1:
+    build:
+      context: ../..
+      dockerfile: apps/agent-node/Dockerfile
+    depends_on:
+      - relay
+    ports:
+      - "8765:8765"   # AXL node
+      - "9765:9765"   # WS bridge → web frontend
+    environment:
+      - AXL_PORT=8765
+      - ZG_API_KEY=${ZG_API_KEY}
+      - ZG_ENDPOINT=${ZG_ENDPOINT}
+      - ZG_MODEL=${ZG_MODEL}
+      - KEEPERHUB_API_KEY=${KEEPERHUB_API_KEY}
+      - KEEPERHUB_ENDPOINT=${KEEPERHUB_ENDPOINT}
+      - CONTRACT_ADDRESS=${CONTRACT_ADDRESS}
+      - CHAIN_ID=${CHAIN_ID}
+      - RPC_URL=${RPC_URL}
+      - PRIVATE_KEY=${PRIVATE_KEY}
+    command: >
+      sh -c "sleep 3 && node --loader tsx/esm src/index.ts --port 8765 --deck ./deck.json"
+
+  agent-p2:
+    build:
+      context: ../..
+      dockerfile: apps/agent-node/Dockerfile
+    depends_on:
+      - relay
+      - agent-p1
+    ports:
+      - "8766:8766"
+      - "9766:9766"
+    environment:
+      - AXL_PORT=8766
+      - ZG_API_KEY=${ZG_API_KEY}
+      - ZG_ENDPOINT=${ZG_ENDPOINT}
+      - ZG_MODEL=${ZG_MODEL}
+      - KEEPERHUB_API_KEY=${KEEPERHUB_API_KEY}
+      - KEEPERHUB_ENDPOINT=${KEEPERHUB_ENDPOINT}
+      - CONTRACT_ADDRESS=${CONTRACT_ADDRESS}
+      - CHAIN_ID=${CHAIN_ID}
+      - RPC_URL=${RPC_URL}
+      - PRIVATE_KEY=${PRIVATE_KEY_P2:-${PRIVATE_KEY}}
+    # P2 will receive a challenge from P1 automatically once P1 finds it in lobby
+    command: >
+      sh -c "sleep 6 && node --loader tsx/esm src/index.ts --port 8766 --deck ./deck.json"

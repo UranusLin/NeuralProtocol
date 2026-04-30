@@ -1,0 +1,90 @@
+id,name,faction,card_type,cost,rarity,drop_weight,effect_1_type,effect_1_value,effect_1_value2,effect_1_trigger,effect_1_condition,effect_2_type,effect_2_value,effect_2_value2,effect_2_trigger,effect_2_condition,description
+cypher_leader,Aegis,CYPHER_LIVE,LEADER,0,LEGENDARY,1,PASS_SHIELD_REGEN,2,,END_OF_TURN,NO_DAMAGE_TAKEN,,,,,,"Leader ability: At end of turn, if you took no damage this turn, gain 2 Shield"
+cypher_001,Zero-Knowledge Block,CYPHER_LIVE,ACTION,3,RARE,10,SHIELD,6,,ON_PLAY,,OBFUSCATE_HAND,1,,ON_PLAY,,Gain 6 Shield. Your true hand count is hidden from opponent this turn
+cypher_002,Cold Wallet Armor,CYPHER_LIVE,ITEM,4,RARE,10,PASS_DAMAGE_REDUCE,5,0.5,ALWAYS,,,,,,,"Passive: Any single hit dealing more than 5 damage is halved"
+cypher_003,Firewall Protocol,CYPHER_LIVE,ACTION,2,COMMON,60,SHIELD,3,,ON_PLAY,,DRAW,1,,ON_PLAY,HAS_SHIELD_GTE_5,"Gain 3 Shield. If your total Shield is >=5 after this, draw 1 card"
+cypher_004,Consensus Shield,CYPHER_LIVE,ACTION,5,RARE,10,SHIELD,8,,ON_PLAY,,HEAL,2,,ON_PLAY,,Gain 8 Shield and heal 2 HP
+cypher_005,Hardware Security Module,CYPHER_LIVE,ITEM,3,COMMON,60,PASS_ARMOR,1,,ALWAYS,,,,,,,Passive: Reduce all incoming damage by 1 (flat)
+cypher_006,DDoS Countermeasure,CYPHER_LIVE,ACTION,4,EPIC,4,REFLECT_NEXT_ACTION,1,,ON_PLAY,,,,,,,Reflect the damage of opponent's next Action card back at them
+cypher_007,Encrypted Vault,CYPHER_LIVE,ITEM,6,EPIC,4,PASS_STATUS_IMMUNE,3,,ALWAYS,,SHIELD,4,,ON_PLAY,,"On equip: gain 4 Shield. Passive: immune to all debuff effects for 3 turns"
+cypher_008,Merkle Proof,CYPHER_LIVE,ACTION,1,COMMON,60,DRAW,1,,ON_PLAY,,SHIELD,1,,ON_PLAY,,Draw 1 card and gain 1 Shield. Simple but efficient
+cypher_009,Zero Trust Policy,CYPHER_LIVE,ACTION,3,UNCOMMON,25,SHIELD,4,,ON_PLAY,,DISCARD_RANDOM,1,,ON_PLAY,,Gain 4 Shield and force opponent to discard 1 random card
+cypher_010,Node Validator,CYPHER_LIVE,ITEM,2,UNCOMMON,25,PASS_ARMOR,2,,ALWAYS,,DRAW,1,,END_OF_TURN,HAS_SHIELD_GTE_5,"Passive: +2 armor. At end of turn, if you have >=5 Shield draw 1 card"
+cypher_011,Smart Contract Lock,CYPHER_LIVE,ACTION,4,UNCOMMON,25,SHIELD,5,,ON_PLAY,,MANA_REFUND,2,,ON_PLAY,,Gain 5 Shield. If it's turn 3 or earlier refund 2 mana
+cypher_012,Sybil Resistance,CYPHER_LIVE,ACTION,2,COMMON,60,SHIELD,2,,ON_PLAY,,SHIELD,2,,ON_PLAY,,Gain 2 Shield twice — each instance triggers passive shield effects separately
+cypher_013,Proof of Work Shield,CYPHER_LIVE,ACTION,3,UNCOMMON,25,SHIELD,5,,ON_PLAY,,HEAL,1,,ON_PLAY,HAS_SHIELD_GTE_8,Gain 5 Shield. If you now have >=8 Shield heal 1 HP
+cypher_014,Multi-Sig Guardian,CYPHER_LIVE,ITEM,5,RARE,10,PASS_ARMOR,3,,ALWAYS,,PASS_SHIELD_REGEN,1,,END_OF_TURN,,Passive: +3 armor and regenerate 1 Shield at end of every turn
+cypher_015,Hash Rate Surge,CYPHER_LIVE,ACTION,2,COMMON,60,MANA_BONUS,2,,ON_PLAY,,SHIELD,2,,ON_PLAY,,Gain 2 extra mana next turn and gain 2 Shield
+cypher_016,Blockchain Fortress,CYPHER_LIVE,ACTION,7,EPIC,4,SHIELD,12,,ON_PLAY,,PASS_ARMOR,2,,ALWAYS,,Gain 12 Shield. Passive: +2 armor for the rest of the game
+void_leader,Null.exe,VOID_STREAMERS,LEADER,0,LEGENDARY,1,DOUBLE_DAMAGE,1,,ON_PLAY,OPPONENT_HP_LTE_15,,,,,,"Leader ability: Once per game when opponent HP <=15, your next damage card deals double"
+void_001,Void Spike,VOID_STREAMERS,ACTION,2,COMMON,60,DAMAGE,4,,ON_PLAY,,,,,,,Deal 4 damage to opponent
+void_002,Entropy Bomb,VOID_STREAMERS,ACTION,5,RARE,10,DAMAGE,8,,ON_PLAY,,DISCARD_RANDOM,1,,ON_PLAY,,Deal 8 damage and force opponent to discard 1 random card
+void_003,Corrupted Stream,VOID_STREAMERS,ACTION,3,UNCOMMON,25,DAMAGE,5,,ON_PLAY,,MANA_REFUND,1,,ON_PLAY,OPPONENT_HP_LTE_15,"Deal 5 damage. If opponent HP <=15, refund 1 mana"
+void_004,Lag Burst,VOID_STREAMERS,ACTION,2,COMMON,60,DAMAGE,3,,ON_PLAY,,DRAW,1,,ON_PLAY,,Deal 3 damage and draw 1 card
+void_005,Reality Glitch,VOID_STREAMERS,ACTION,6,EPIC,4,DAMAGE,10,,ON_PLAY,,DISCARD_RANDOM,2,,ON_PLAY,,Deal 10 damage and force opponent to discard 2 random cards
+void_006,Packet Storm,VOID_STREAMERS,ACTION,4,UNCOMMON,25,DAMAGE,6,,ON_PLAY,,DAMAGE,2,,ON_PLAY,,Deal 6 damage then deal 2 more damage (second hit can trigger separate effects)
+void_007,Null Pointer,VOID_STREAMERS,ACTION,1,COMMON,60,DAMAGE,2,,ON_PLAY,,MANA_REFUND,1,,ON_PLAY,OPPONENT_HP_LTE_15,"Deal 2 damage. If opponent HP <=15 refund 1 mana"
+void_008,Buffer Overflow,VOID_STREAMERS,ACTION,5,RARE,10,DAMAGE,7,,ON_PLAY,,DOUBLE_DAMAGE,1,,ON_PLAY,,Deal 7 damage. Your next damage card this turn deals double
+void_009,Memory Leak,VOID_STREAMERS,ITEM,3,UNCOMMON,25,DAMAGE,2,,END_OF_TURN,,DAMAGE,1,,END_OF_TURN,,"Passive: Deal 2 damage to opponent at end of turn, then deal 1 more — persistent pressure"
+void_010,Frame Drop,VOID_STREAMERS,ACTION,2,COMMON,60,DAMAGE,3,,ON_PLAY,,DISCARD_RANDOM,1,,ON_PLAY,OPPONENT_HP_LTE_10,"Deal 3 damage. If opponent HP <=10 also force a discard"
+void_011,Disconnect Protocol,VOID_STREAMERS,ACTION,3,UNCOMMON,25,DISCARD_RANDOM,2,,ON_PLAY,,DAMAGE,3,,ON_PLAY,,Force opponent to discard 2 random cards and deal 3 damage
+void_012,Data Corruption,VOID_STREAMERS,ACTION,4,RARE,10,DAMAGE,5,,ON_PLAY,,DISCARD_RANDOM,1,,ON_PLAY,,Deal 5 damage and corrupt 1 card in opponent's hand (discard)
+void_013,Cascade Error,VOID_STREAMERS,ACTION,6,EPIC,4,DAMAGE,6,,ON_PLAY,,DAMAGE,6,,ON_PLAY,,Deal 6 damage twice — both hits are independent and each can trigger shields/armor
+void_014,System Crash,VOID_STREAMERS,ACTION,4,UNCOMMON,25,DAMAGE,4,,ON_PLAY,,MANA_REFUND,2,,ON_PLAY,,Deal 4 damage and refund 2 mana
+void_015,Void Echo,VOID_STREAMERS,ACTION,3,COMMON,60,DAMAGE,5,,ON_PLAY,,DAMAGE,2,,ON_PLAY,OPPONENT_HP_LTE_15,"Deal 5 damage. If opponent HP <=15 deal 2 bonus damage"
+void_016,Singularity Strike,VOID_STREAMERS,ACTION,8,EPIC,4,DAMAGE,12,,ON_PLAY,,EXECUTE,15,3,ON_PLAY,,"Deal 12 damage. Then if opponent HP is <=15, deal 3 more execute damage"
+genesis_leader,Lumina,GENESIS_IDOLS,LEADER,0,LEGENDARY,1,HEAL,1,,END_OF_TURN,,MANA_BONUS,1,,ON_PLAY,,"Leader ability: Heal 1 HP at end of every turn. Gain 1 bonus mana at game start"
+genesis_001,Healing Song,GENESIS_IDOLS,ACTION,2,COMMON,60,HEAL,4,,ON_PLAY,,DRAW,1,,ON_PLAY,,Heal 4 HP and draw 1 card
+genesis_002,Idol Blessing,GENESIS_IDOLS,ACTION,3,UNCOMMON,25,HEAL,3,,ON_PLAY,,SHIELD,3,,ON_PLAY,,Heal 3 HP and gain 3 Shield
+genesis_003,Star Power,GENESIS_IDOLS,ACTION,4,RARE,10,HEAL,5,,ON_PLAY,,MANA_BONUS,2,,ON_PLAY,,Heal 5 HP and gain 2 extra mana next turn
+genesis_004,Fan Support,GENESIS_IDOLS,ACTION,1,COMMON,60,DRAW,2,,ON_PLAY,,HEAL,1,,ON_PLAY,,Draw 2 cards and heal 1 HP
+genesis_005,Encore Performance,GENESIS_IDOLS,ACTION,3,UNCOMMON,25,MANA_REFUND,3,,ON_PLAY,,DRAW,2,,ON_PLAY,,Refund 3 mana and draw 2 cards — excellent tempo play
+genesis_006,Stage Presence,GENESIS_IDOLS,ITEM,4,UNCOMMON,25,PASS_SHIELD_REGEN,1,,END_OF_TURN,,HEAL,1,,END_OF_TURN,,"Passive: Regenerate 1 Shield and heal 1 HP at end of every turn"
+genesis_007,Glitter Bomb,GENESIS_IDOLS,ACTION,3,COMMON,60,DAMAGE,4,,ON_PLAY,,HEAL,2,,ON_PLAY,,Deal 4 damage and heal 2 HP — balanced offense and recovery
+genesis_008,Parasocial Bond,GENESIS_IDOLS,ITEM,5,RARE,10,PASS_SHIELD_REGEN,2,,END_OF_TURN,,DRAW,1,,END_OF_TURN,,"Passive: Regenerate 2 Shield and draw 1 card at end of every turn"
+genesis_009,Viral Moment,GENESIS_IDOLS,ACTION,4,RARE,10,DRAW,3,,ON_PLAY,,MANA_BONUS,1,,ON_PLAY,,Draw 3 cards and gain 1 extra mana next turn
+genesis_010,Supercharged Cheer,GENESIS_IDOLS,ACTION,2,COMMON,60,HEAL,2,,ON_PLAY,,MANA_BONUS,1,,ON_PLAY,,Heal 2 HP and gain 1 extra mana next turn
+genesis_011,Genesis Protocol,GENESIS_IDOLS,ACTION,6,EPIC,4,HEAL,8,,ON_PLAY,,DRAW,2,,ON_PLAY,,Heal 8 HP and draw 2 cards — powerful recovery swing
+genesis_012,Holographic Shield,GENESIS_IDOLS,ACTION,3,UNCOMMON,25,SHIELD,5,,ON_PLAY,,HEAL,2,,ON_PLAY,,Gain 5 Shield and heal 2 HP
+genesis_013,Crowd Surge,GENESIS_IDOLS,ACTION,2,COMMON,60,DAMAGE,3,,ON_PLAY,,MANA_REFUND,1,,ON_PLAY,,Deal 3 damage and refund 1 mana
+genesis_014,Idol Convergence,GENESIS_IDOLS,ACTION,7,EPIC,4,HEAL,6,,ON_PLAY,,SHIELD,6,,ON_PLAY,,Heal 6 HP and gain 6 Shield — massive defensive recovery
+genesis_015,Live Concert Boost,GENESIS_IDOLS,ITEM,3,UNCOMMON,25,PASS_ARMOR,1,,ALWAYS,,HEAL,1,,END_OF_TURN,,"Passive: +1 armor. Heal 1 HP at end of every turn"
+genesis_016,Final Broadcast,GENESIS_IDOLS,ACTION,8,EPIC,4,HEAL,10,,ON_PLAY,,DRAW,3,,ON_PLAY,,Heal 10 HP and draw 3 cards — ultimate comeback card
+neutral_001,Mana Crystal,NEUTRAL,ACTION,0,COMMON,60,MANA_BONUS,3,,ON_PLAY,,,,,,,Gain 3 extra mana next turn. Zero cost burst of tempo
+neutral_002,Battle Focus,NEUTRAL,ACTION,2,COMMON,60,DRAW,2,,ON_PLAY,,MANA_REFUND,1,,ON_PLAY,,Draw 2 cards and refund 1 mana
+neutral_003,Quick Draw,NEUTRAL,ACTION,1,UNCOMMON,25,DRAW,3,,ON_PLAY,,,,,,,Draw 3 cards for just 1 mana — powerful card advantage
+neutral_004,Lucky Draw,NEUTRAL,ACTION,2,COMMON,60,DRAW,2,,ON_PLAY,,HEAL,1,,ON_PLAY,,Draw 2 cards and heal 1 HP
+neutral_005,Power Surge,NEUTRAL,ACTION,3,UNCOMMON,25,MANA_BONUS,4,,ON_PLAY,,,,,,,Gain 4 extra mana next turn — enables big plays
+neutral_006,Iron Will,NEUTRAL,ACTION,2,COMMON,60,SHIELD,3,,ON_PLAY,,HEAL,2,,ON_PLAY,,Gain 3 Shield and heal 2 HP — solid utility card
+neutral_007,Tactician's Note,NEUTRAL,ACTION,2,UNCOMMON,25,DRAW,2,,ON_PLAY,,MANA_REFUND,2,,ON_PLAY,,Draw 2 cards and refund 2 mana — strong cycle card
+neutral_008,Energy Drink,NEUTRAL,ITEM,2,COMMON,60,MANA_BONUS,1,,END_OF_TURN,,DRAW,1,,END_OF_TURN,,"Passive: Gain 1 bonus mana and draw 1 card at end of every turn"
+neutral_009,Ancient Tome,NEUTRAL,ITEM,4,RARE,10,PASS_ARMOR,1,,ALWAYS,,DRAW,1,,END_OF_TURN,,"Passive: +1 armor. Draw 1 card at end of every turn"
+neutral_010,Sneak Attack,NEUTRAL,ACTION,3,UNCOMMON,25,DAMAGE,5,,ON_PLAY,,MANA_REFUND,1,,ON_PLAY,OPPONENT_HP_LTE_15,"Deal 5 damage. If opponent HP <=15 refund 1 mana"
+neutral_011,Riposte,NEUTRAL,ACTION,2,UNCOMMON,25,DAMAGE,3,,ON_PLAY,,SHIELD,3,,ON_PLAY,,Deal 3 damage and gain 3 Shield — balanced aggro-defense
+neutral_012,Mana Siphon,NEUTRAL,ACTION,4,RARE,10,MANA_BONUS,3,,ON_PLAY,,DRAW,2,,ON_PLAY,,Gain 3 extra mana next turn and draw 2 cards — top-tier value
+neutral_013,Shatter,NEUTRAL,ACTION,3,COMMON,60,DAMAGE,5,,ON_PLAY,,,,,,,Deal 5 damage. Straightforward burst damage
+neutral_014,Restoration Potion,NEUTRAL,ACTION,3,COMMON,60,HEAL,5,,ON_PLAY,,,,,,,Heal 5 HP. Essential recovery for any deck
+neutral_015,Echo Chamber,NEUTRAL,ITEM,3,UNCOMMON,25,PASS_SHIELD_REGEN,1,,END_OF_TURN,,MANA_BONUS,1,,END_OF_TURN,,"Passive: Regenerate 1 Shield and gain 1 bonus mana at end of every turn"
+neutral_016,Grand Strategy,NEUTRAL,ACTION,5,EPIC,4,DRAW,4,,ON_PLAY,,MANA_BONUS,2,,ON_PLAY,,Draw 4 cards and gain 2 extra mana next turn — powerful late-game refuel
+cypher_leader_b,Cipher-Ghost,CYPHER_LIVE,LEADER,0,LEGENDARY,1,MANA_REFUND,1,,START_OF_TURN,HAS_SHIELD,,,,,,"密碼幽靈: Start of every turn, if you have any Shield, gain 1 mana"
+cypher_leader_c,Iron-Bastion,CYPHER_LIVE,LEADER,0,LEGENDARY,1,PASS_ARMOR,3,,ALWAYS,,,,,,,鐵壁要塞: Permanent +3 flat armor — reduce all incoming damage by 3
+cypher_017,Chain Reaction,CYPHER_LIVE,ACTION,3,UNCOMMON,25,SHIELD,4,,ON_PLAY,,DRAW,1,,ON_PLAY,HAS_SHIELD,"Gain 4 Shield. If you already had Shield before this, draw 1 card"
+cypher_018,Threshold Fortress,CYPHER_LIVE,ITEM,5,EPIC,4,PASS_SPLIT_DAMAGE,1,,ALWAYS,,PASS_SHIELD_REGEN,1,,END_OF_TURN,,"Passive: All incoming damage is halved. Also regen 1 Shield at end of each turn"
+cypher_019,Counter Strike,CYPHER_LIVE,ACTION,4,RARE,10,SHIELD,4,,ON_PLAY,,REFLECT_NEXT_ACTION,1,,ON_PLAY,,"Gain 4 Shield and set a reflect trap — opponent's next attack is reflected"
+cypher_020,Encryption Burst,CYPHER_LIVE,ACTION,2,COMMON,60,SHIELD,3,,ON_PLAY,,DISCARD_RANDOM,1,,ON_PLAY,HAS_SHIELD_GTE_5,"Gain 3 Shield. If you have ≥5 Shield, also force opponent to discard 1 card"
+void_leader_b,Glitch-Vox,VOID_STREAMERS,LEADER,0,LEGENDARY,1,PASS_NEXT_ATTACK_BOOST,3,,ALWAYS,,,,,,,故障之聲: First attack card you play each turn deals +3 bonus damage
+void_leader_c,Entropy-Wraith,VOID_STREAMERS,LEADER,0,LEGENDARY,1,DAMAGE,2,,END_OF_TURN,NO_DAMAGE_TAKEN,,,,,,"熵靈: At end of turn, if you took no damage this turn, deal 2 damage to opponent"
+void_017,Phantom Strike,VOID_STREAMERS,ACTION,2,COMMON,60,DAMAGE,5,,ON_PLAY,,MANA_REFUND,1,,ON_PLAY,OPPONENT_HP_LTE_15,"Deal 5 damage. If opponent HP ≤15, refund 1 mana"
+void_018,Chaos Engine,VOID_STREAMERS,ITEM,4,RARE,10,DAMAGE,2,,END_OF_TURN,,PASS_NEXT_ATTACK_BOOST,1,,ALWAYS,,"Passive: Deal 2 damage to opponent each turn end. Also +1 bonus to first attack"
+void_019,Null Dimension,VOID_STREAMERS,ACTION,5,EPIC,4,OPP_DISCARD,3,,ON_PLAY,,DAMAGE,4,,ON_PLAY,,Force opponent to discard 3 random cards then deal 4 damage
+void_020,Overload Spike,VOID_STREAMERS,ACTION,3,UNCOMMON,25,DAMAGE,7,,ON_PLAY,,SELF_DAMAGE,3,,ON_PLAY,,Deal 7 damage but take 3 damage yourself — high-risk high-reward trade
+genesis_leader_b,Nova-Aria,GENESIS_IDOLS,LEADER,0,LEGENDARY,1,DRAW,1,,START_OF_TURN,,,,,,,新星詠者: Draw 1 extra card at the start of every turn
+genesis_leader_c,Prism-Echo,GENESIS_IDOLS,LEADER,0,LEGENDARY,1,HEAL,2,,END_OF_TURN,,,,,,,稜光迴響: Heal 2 HP at the end of every turn — endless sustain
+genesis_017,Harmony Cascade,GENESIS_IDOLS,ACTION,3,COMMON,60,HEAL,4,,ON_PLAY,,MANA_BONUS,1,,ON_PLAY,,Heal 4 HP and gain 1 extra mana next turn
+genesis_018,Resonance Field,GENESIS_IDOLS,ITEM,4,RARE,10,PASS_EXTRA_DRAW,1,,START_OF_TURN,,PASS_END_REGEN,1,1,END_OF_TURN,,"Passive: Draw 1 extra card at turn start. Regen 1 HP + 1 Shield at turn end"
+genesis_019,Idol Cascade,GENESIS_IDOLS,ACTION,5,EPIC,4,DRAW,3,,ON_PLAY,,HEAL,4,,ON_PLAY,,Draw 3 cards and heal 4 HP — massive card advantage with sustain
+genesis_020,Genesis Spark,GENESIS_IDOLS,ACTION,2,UNCOMMON,25,MANA_BONUS,3,,ON_PLAY,,DRAW,1,,ON_PLAY,,Gain 3 extra mana next turn and draw 1 card — perfect curve filler
+neutral_017,Mirror Shield,NEUTRAL,ACTION,3,UNCOMMON,25,SHIELD,4,,ON_PLAY,,REFLECT_NEXT_ACTION,1,,ON_PLAY,,Gain 4 Shield and reflect opponent's next attack
+neutral_018,Adaptive Core,NEUTRAL,ITEM,4,RARE,10,PASS_ARMOR,1,,ALWAYS,,MANA_BONUS,1,,END_OF_TURN,,"Passive: +1 armor. Gain 1 bonus mana next turn at end of each turn"
+neutral_019,Calculated Strike,NEUTRAL,ACTION,3,COMMON,60,DAMAGE,4,,ON_PLAY,,DRAW,1,,ON_PLAY,,Deal 4 damage and draw 1 card — reliable tempo card
+neutral_020,Overcharge,NEUTRAL,ACTION,4,UNCOMMON,25,MANA_BONUS,4,,ON_PLAY,,SELF_DAMAGE,2,,ON_PLAY,,Gain 4 extra mana next turn at the cost of 2 HP — risk vs reward

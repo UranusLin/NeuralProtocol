@@ -1,0 +1,22 @@
+{
+  "leaderId": "cypher_leader",
+  "cardIds": [
+    "cypher_001",
+    "cypher_002",
+    "cypher_003",
+    "cypher_004",
+    "cypher_005",
+    "cypher_008",
+    "cypher_010",
+    "cypher_011",
+    "cypher_012",
+    "neutral_003",
+    "neutral_004",
+    "neutral_006",
+    "neutral_011",
+    "neutral_019",
+    "neutral_017"
+  ],
+  "tacticalPrompt": "Stack shields heavily in early turns. Once shield exceeds 10, start using Proof of Stake for free damage. Save Zero-Knowledge Block as a trump card to confuse opponent AI. Preserve Consensus Shield for emergencies below 15 HP.",
+  "ownerAddress": "0xYourWalletAddressHere"
+}

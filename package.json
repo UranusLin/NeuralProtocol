@@ -1,0 +1,37 @@
+{
+  "name": "neural-protocol",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev --filter=@neural-protocol/web --filter=@neural-protocol/server --filter=@neural-protocol/game-engine",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "type-check": "turbo run type-check",
+    "clean": "turbo run clean",
+    "agent:p1": "pnpm --filter=agent-node exec tsx src/index.ts --port 8765 --deck deck.p1.json",
+    "agent:p2": "pnpm --filter=agent-node exec tsx src/index.ts --port 8766 --deck deck.p2.json --challenge",
+    "generate-cards": "tsx scripts/generate-cards.ts --skip-existing",
+    "generate-cards:all": "tsx scripts/generate-cards.ts",
+    "generate-cards:dry": "tsx scripts/generate-cards.ts --dry-run",
+    "generate-icons": "tsx scripts/generate-icons.ts --skip-existing",
+    "generate-icons:all": "tsx scripts/generate-icons.ts",
+    "generate-icons:dry": "tsx scripts/generate-icons.ts --dry-run"
+  },
+  "devDependencies": {
+    "@google/genai": "^1.50.1",
+    "@types/node": "^22.0.0",
+    "csv-parse": "^5.5.6",
+    "tsx": "^4.19.2",
+    "turbo": "^2.3.0",
+    "typescript": "^5.6.0"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}

@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-body: 'Inter', system-ui, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    @apply bg-surface text-white;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-panel;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3a3228;
+    border-radius: 9999px;
+  }
+}
+
+@layer components {
+  /* ── Faction-themed card borders ───────────────────────────────────────── */
+  .card-cypher  { @apply border border-cypher-500/40 bg-panel; }
+  .card-void    { @apply border border-void-500/40 bg-panel; }
+  .card-genesis { @apply border border-genesis-500/40 bg-panel; }
+  .card-neutral { @apply border border-muted/30 bg-panel; }
+
+  /* ── HP / Mana bars ─────────────────────────────────────────────────────── */
+  .hp-bar-fill     { @apply bg-gradient-to-r from-red-700 to-red-500 h-full rounded-full transition-all duration-500; }
+  .mana-bar-fill   { @apply bg-gradient-to-r from-blue-700 to-blue-500 h-full rounded-full transition-all duration-300; }
+  .shield-bar-fill { @apply bg-gradient-to-r from-cyan-800 to-cypher-500 h-full rounded-full transition-all duration-300; }
+
+  /* ── Neon text — used sparingly, only for true emphasis ────────────────── */
+  .text-neon-cyan   { color: #00f5ff; text-shadow: 0 0 12px #00f5ff88; }
+  .text-neon-red    { color: #ff0066; text-shadow: 0 0 12px #ff006688; }
+  .text-neon-purple { color: #cc00ff; text-shadow: 0 0 12px #cc00ff88; }
+
+  /* ── Solid panel — replaces glass-panel everywhere ─────────────────────── */
+  /* No backdrop-blur, no translucency. Weight and presence. */
+  .glass-panel {
+    @apply bg-panel border border-border rounded-xl;
+  }
+
+  /* ── Faction accent bar (left edge, Japanese game UI style) ────────────── */
+  .faction-bar-cypher  { border-left: 3px solid #00f5ff; }
+  .faction-bar-void    { border-left: 3px solid #ff0066; }
+  .faction-bar-genesis { border-left: 3px solid #cc00ff; }
+
+  /* ── Flat button — solid color, no gradient ────────────────────────────── */
+  .btn-primary {
+    @apply font-display font-bold text-xs tracking-widest uppercase px-6 py-2.5 rounded transition-all duration-150;
+  }
+  .btn-ghost {
+    @apply font-display font-bold text-xs tracking-widest uppercase px-6 py-2.5 rounded border transition-all duration-150;
+  }
+}
+
+/* ── Card flip animation ─────────────────────────────────────────────────── */
+.card-flip-container { perspective: 1000px; }
+.card-flip-inner {
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+  position: relative;
+}
+.card-flip-container.flipped .card-flip-inner { transform: rotateY(180deg); }
+.card-face, .card-back {
+  backface-visibility: hidden;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.card-back { transform: rotateY(180deg); }

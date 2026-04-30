@@ -1,0 +1,14 @@
+{
+  "ownerAddress": "0x0000000000000000000000000000000000000001",
+  "leaderId": "cypher_leader",
+  "cardIds": [
+    "cypher_003", "cypher_003", "cypher_003",
+    "cypher_005", "cypher_005", "cypher_005",
+    "cypher_008", "cypher_008",
+    "cypher_015", "cypher_015",
+    "cypher_001", "cypher_001",
+    "cypher_009",
+    "neutral_002",
+    "neutral_006"
+  ]
+}

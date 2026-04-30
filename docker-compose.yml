@@ -1,0 +1,121 @@
+# ─── Neural Protocol — self-hosted production stack ───────────────────────────
+# Usage:
+#   cp .env.example .env && nano .env   # fill in all keys
+#   docker compose up -d --build
+#
+# Services:
+#   nginx    — reverse proxy, exposes port 80 (443 if cert mounted)
+#   server   — Hono API + SQLite + WebSocket relay
+#   agent-p1 — battle agent (player 1 / demo attacker)
+#   agent-p2 — battle agent (player 2 / demo defender)
+#
+# Volumes:
+#   neural-db  — SQLite data file (persistent across restarts)
+#   neural-data — card CSV + deck configs
+
+services:
+
+  # ── Reverse proxy ────────────────────────────────────────────────────────────
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./docker/certs:/etc/nginx/certs:ro    # optional: drop TLS certs here
+    depends_on:
+      - server
+      - agent-p1
+    restart: unless-stopped
+
+  # ── Backend: API server + WebSocket relay + SQLite ────────────────────────────
+  server:
+    build:
+      context: .
+      dockerfile: apps/server/Dockerfile
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - DB_PATH=/data/neural.db
+      - JWT_SECRET=${JWT_SECRET}
+      - CONTRACT_ADDRESS=${CONTRACT_ADDRESS}
+      - CHAIN_ID=${CHAIN_ID:-84532}
+    volumes:
+      - neural-db:/data
+      - ./data:/app/data:ro    # cards.csv is read-only
+    expose:
+      - "3001"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # ── Agent 1 (demo P1 — connects to server relay) ──────────────────────────────
+  agent-p1:
+    build:
+      context: .
+      dockerfile: apps/agent-node/Dockerfile
+    depends_on:
+      server:
+        condition: service_healthy
+    environment:
+      - AXL_PORT=8765
+      - AXL_RELAY_URL=ws://server:3001/relay
+      - SERVER_API_URL=http://server:3001
+      - ZG_API_KEY=${ZG_API_KEY}
+      - ZG_ENDPOINT=${ZG_ENDPOINT:-https://api.0g.ai/v1}
+      - ZG_MODEL=${ZG_MODEL:-meta-llama/Llama-3-8b-chat-hf}
+      - KEEPERHUB_API_KEY=${KEEPERHUB_API_KEY}
+      - KEEPERHUB_ENDPOINT=${KEEPERHUB_ENDPOINT:-https://api.keeperhub.com/v1}
+      - CONTRACT_ADDRESS=${CONTRACT_ADDRESS}
+      - CHAIN_ID=${CHAIN_ID:-84532}
+      - RPC_URL=${RPC_URL}
+      - PRIVATE_KEY=${PRIVATE_KEY_P1}
+    expose:
+      - "9765"    # WS bridge for frontend
+    volumes:
+      - ./data:/app/data:ro
+    command: >
+      sh -c "node --loader tsx/esm src/index.ts --port 8765 --deck /app/apps/agent-node/deck.json"
+    restart: unless-stopped
+
+  # ── Agent 2 (demo P2) ──────────────────────────────────────────────────────────
+  agent-p2:
+    build:
+      context: .
+      dockerfile: apps/agent-node/Dockerfile
+    depends_on:
+      server:
+        condition: service_healthy
+      agent-p1:
+        condition: service_started
+    environment:
+      - AXL_PORT=8766
+      - AXL_RELAY_URL=ws://server:3001/relay
+      - SERVER_API_URL=http://server:3001
+      - ZG_API_KEY=${ZG_API_KEY}
+      - ZG_ENDPOINT=${ZG_ENDPOINT:-https://api.0g.ai/v1}
+      - ZG_MODEL=${ZG_MODEL:-meta-llama/Llama-3-8b-chat-hf}
+      - KEEPERHUB_API_KEY=${KEEPERHUB_API_KEY}
+      - KEEPERHUB_ENDPOINT=${KEEPERHUB_ENDPOINT:-https://api.keeperhub.com/v1}
+      - CONTRACT_ADDRESS=${CONTRACT_ADDRESS}
+      - CHAIN_ID=${CHAIN_ID:-84532}
+      - RPC_URL=${RPC_URL}
+      - PRIVATE_KEY=${PRIVATE_KEY_P2:-${PRIVATE_KEY_P1}}
+    expose:
+      - "9766"
+    volumes:
+      - ./data:/app/data:ro
+    command: >
+      sh -c "sleep 8 && node --loader tsx/esm src/index.ts --port 8766 --deck /app/apps/agent-node/deck.json"
+    restart: unless-stopped
+
+volumes:
+  neural-db:
+
+networks:
+  default:
+    name: neural-network
